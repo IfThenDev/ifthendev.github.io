@@ -853,6 +853,14 @@
             </div>
 
             <div class="faq-card animate-on-scroll">
+                <h3 class="faq-question">What does it mean when a result says a site couldn't be reached?</h3>
+                <div class="faq-answer">
+                    <p data-source-notice-what>If AR BookFinder or the Lexile site couldn't be reached when you looked up a book, the result can say so where that level would be. In the AR column it reads &ldquo;AR BookFinder couldn't be reached. Try again later.&rdquo; In the Other column, in place of the Lexile row, it reads &ldquo;The Lexile site couldn't be reached. Try again later.&rdquo;</p>
+                    <p data-source-notice-scope>The line shows only on the result of a lookup you just made (a scan, a typed ISBN, <strong>Type Title</strong> or <strong>Open</strong> from Siri), never on a book you open from History, and it says only what happened on that lookup. To try again for the level, scan the book's barcode again later.</p>
+                </div>
+            </div>
+
+            <div class="faq-card animate-on-scroll">
                 <h3 class="faq-question">Where does QuickScan get reading level data?</h3>
                 <div class="faq-answer">
                     <p>Two different things happen, and QuickScan tells you which one produced each level.</p>
@@ -861,7 +869,7 @@
                     <p>An estimated level is a starting point for choosing a book, not a substitute for a level a publisher assigned. QuickScan never replaces a level it looked up with one it estimated, and every level it estimated is marked &#8776;.</p>
                     <div class="tip-box">
                         <div class="tip-box-title">If a level looks missing</div>
-                        <p>Because levels are queried when you scan rather than stored, a book data source that is temporarily unavailable shows up as a missing level rather than a wrong one. QuickScan's Settings screen has a <strong>Book Level Source Health</strong> section showing the current status of those sources.</p>
+                        <p>Because levels are looked up when you scan, a book data source QuickScan couldn't reach shows up as a missing level, or as a note that the site couldn't be reached, rather than a wrong one. QuickScan's Settings screen has a <strong>Book Level Source Health</strong> section showing the current status of those sources.</p>
                     </div>
                 </div>
             </div>
@@ -1326,7 +1334,7 @@ The Giver,Lois Lowry,9780544336261</pre>
                 <div class="faq-answer">
                     <p data-siri-lookup-phrase>On iPhone or iPad, say the phrase with your app's name. In QuickScan Book Leveler, say &ldquo;Look up a reading level in Book Leveler&rdquo; (or &ldquo;&hellip;in QuickScan&rdquo;). In QuickScan for Schools, say &ldquo;Look up a reading level in QuickScan&rdquo; (or &ldquo;&hellip;in Book Leveler&rdquo;). In BookScanner, say &ldquo;Look up a reading level in BookScanner&rdquo; (or &ldquo;&hellip;in Book Leveler&rdquo;).</p>
                     <p data-siri-lookup-answer>Siri asks &ldquo;What's the ISBN or title?&rdquo; Say the ISBN or the book's title. Siri answers with the book's reading levels, says which of them are estimated, and shows a level card.</p>
-                    <p data-siri-lookup-history>A book you look up by its ISBN is saved to your History, like a scan. A title that's already in your History is answered from your History; if several of your books match it, Siri asks which one you meant. A new title is answered but not saved: Siri offers to open the app so you can add it, and nothing is saved until you confirm it there. If several books share a new title, Siri instead offers to open the app so you can add the author.</p>
+                    <p data-siri-lookup-history>A book you look up by its ISBN is saved to your History, like a scan. A title that's already in your History is answered from your History; if several of your books match it, Siri asks which one you meant. For a new title, Siri answers with its reading levels and offers to open the app: tap <strong>Open</strong>, and the app saves the book to your History and shows its result. If the app can't find the book or load its levels at that point, nothing is saved. If several books share a new title, Siri instead offers to open the app so you can add the author.</p>
                     <p data-siri-unlock>Siri and Shortcuts ask you to unlock your iPhone or iPad before they look a book up or read your History.</p>
                     <p data-siri-mac>Spoken phrases work on iPhone and iPad. On a Mac, the same actions are in the Shortcuts app: add the action <strong>Look Up Reading Level</strong> to a shortcut and run it.</p>
                 </div>
@@ -1350,6 +1358,19 @@ The Giver,Lois Lowry,9780544336261</pre>
                     <div class="tip-box">
                         <div class="tip-box-title">QuickScan for Schools and BookScanner</div>
                         <p data-siri-free-editions>There's no scan limit in these editions, and the newest-book rule above doesn't apply.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-card animate-on-scroll">
+                <h3 class="faq-question">Can I see a book's levels in Search?</h3>
+                <div class="faq-answer">
+                    <p data-search-level-what>Yes, on iPhone. The app adds the books in your History to Search, so you can find a book there by its title, author or ISBN. A book's result shows its levels at the start of the line below its title, in the form <code>ATOS 4.4 &middot; Lexile 680L</code>, so you can see them without opening the app. When the title is short, the levels also start straight after it. A book with only one of the two shows that one.</p>
+                    <p data-search-level-find>To find your books at a level, search for the level as the result writes it, such as <code>ATOS 4.4</code> or <code>680L</code>.</p>
+                    <p data-search-level-free>In the free version of QuickScan Book Leveler, only your newest book's result shows its levels, as History does.</p>
+                    <div class="tip-box">
+                        <div class="tip-box-title">QuickScan for Schools and BookScanner</div>
+                        <p data-search-level-editions>In these editions, the newest-book rule above doesn't apply. In QuickScan for Schools, turning off <strong>Show Books in Search</strong> (below) removes your books from Search on that device, levels and all.</p>
                     </div>
                 </div>
             </div>
