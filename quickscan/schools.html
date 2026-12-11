@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How a school or district buys QuickScan for Schools through Apple School Manager: the steps, paying Apple, Apple's education discount, and assigning licenses.">
+    <title>How to Buy QuickScan for Schools in Apple School Manager</title>
+    <link rel="icon" type="image/png" href="/assets/favicon.png">
+    <meta name="theme-color" content="#090665">
+
+    <!-- Fonts: served from this site, see the @font-face rules below (FONTS: self-host, Phase 65-13) -->
+
+    <style>
+        /* Fonts served from this site (FONTS: self-host, Phase 65-13): Outfit 1.1 and Source Serif 4
+           4.005 Subhead, weights 400 and 600 only; the files and their SIL Open Font License are in fonts/ */
+        @font-face {
+            font-family: 'Outfit';
+            src: url('fonts/Outfit-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Outfit';
+            src: url('fonts/Outfit-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Source Serif 4';
+            src: url('fonts/SourceSerif4Subhead-Semibold.ttf.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --blue: #408FDB;
+            --purple: #4A1CAF;
+            --yellow: #F0D547;
+            --dark-bg: #090665;
+            --white: #ffffff;
+            --text-light: rgba(255, 255, 255, 0.9);
+            --text-muted: rgba(255, 255, 255, 0.65);
+            --link: #80BDF0;
+            --surface: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.12);
+            --max-width: 760px;
+            --spacing-2xs: 0.25rem;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --font-body: 'Outfit', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--text-light);
+            background: var(--dark-bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Skip link: off screen until focused */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: var(--spacing-sm);
+            z-index: 100;
+            background: var(--white);
+            color: var(--purple);
+            font-weight: 600;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .skip-link:focus-visible {
+            left: var(--spacing-sm);
+        }
+
+        /* Ambient brand orbs, static (the policy page's version) */
+        .bg-atmosphere {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.35;
+        }
+
+        .bg-orb-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--purple);
+            top: -240px;
+            right: -120px;
+        }
+
+        .bg-orb-2 {
+            width: 420px;
+            height: 420px;
+            background: var(--blue);
+            bottom: 10%;
+            left: -140px;
+            opacity: 0.28;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: var(--spacing-lg) var(--spacing-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Logo bar and the three school pages */
+        .site-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-icon img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 1.25rem;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+        }
+
+        .page-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 var(--spacing-sm);
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .page-nav li {
+            margin: 0;
+        }
+
+        .page-nav a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+        }
+
+        .page-nav a:hover {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .page-nav a[aria-current="page"] {
+            color: var(--white);
+            border-bottom-color: var(--blue);
+        }
+
+        .page-header {
+            text-align: center;
+            padding: var(--spacing-xl) 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        h1 {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--spacing-xs);
+            color: var(--white);
+        }
+
+        .page-header p {
+            color: var(--text-muted);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .page-header p:last-child {
+            margin-bottom: 0;
+        }
+
+        .print-only {
+            display: none;
+        }
+
+        main {
+            padding-bottom: var(--spacing-xl);
+        }
+
+        main:focus {
+            outline: none;
+        }
+
+        section {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        h2 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 2px solid var(--blue);
+            display: inline-block;
+            color: var(--white);
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: var(--spacing-xs);
+            color: var(--white);
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-light);
+        }
+
+        a {
+            color: var(--link);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        a:focus-visible,
+        .contact-button:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* At a Glance */
+        .highlight-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--purple);
+            padding: var(--spacing-md);
+            margin: 0 0 var(--spacing-sm);
+            border-radius: 0 12px 12px 0;
+        }
+
+        .glance {
+            display: grid;
+            grid-template-columns: minmax(140px, 35%) 1fr;
+            gap: var(--spacing-sm) var(--spacing-md);
+        }
+
+        .glance dt {
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .glance dd {
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        .glance-note {
+            color: var(--text-muted);
+        }
+
+        /* The approver's checklist: yellow serif numerals in a gutter */
+        .steps {
+            list-style: none;
+            padding: 0;
+            margin: var(--spacing-md) 0 0;
+            counter-reset: step;
+        }
+
+        .steps > li {
+            counter-increment: step;
+            display: grid;
+            grid-template-columns: 48px 1fr;
+            column-gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .steps > li:last-child {
+            margin-bottom: 0;
+        }
+
+        .steps > li::before {
+            content: counter(step);
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1;
+            color: var(--yellow);
+            font-variant-numeric: tabular-nums;
+            padding-top: 0.1rem;
+        }
+
+        .steps p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Dated source notes, directly under each statement of Apple's terms */
+        .source-note {
+            color: var(--text-muted);
+            border-left: 2px solid rgba(255, 255, 255, 0.24);
+            padding-left: var(--spacing-sm);
+            margin-top: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+            overflow-wrap: anywhere;
+        }
+
+        .source-label {
+            font-weight: 600;
+        }
+
+        .source-note cite {
+            font-style: normal;
+        }
+
+        /* Contact card: the only button-styled element on the page */
+        .contact-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+
+        .contact-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: 999px;
+            background: var(--white);
+            color: var(--purple);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .contact-button:hover,
+        .contact-button:focus-visible {
+            background: var(--yellow);
+            color: var(--dark-bg);
+            text-decoration: none;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        footer a:hover {
+            color: var(--link);
+        }
+
+        footer p a {
+            display: inline-block;
+            white-space: nowrap;
+            padding-block: 10px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .page-nav a,
+            .contact-button,
+            footer a {
+                transition: color 0.2s, background-color 0.2s;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: var(--spacing-md) var(--spacing-sm);
+            }
+
+            .page-nav {
+                width: 100%;
+            }
+
+            .glance {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .glance dt {
+                margin-top: var(--spacing-sm);
+            }
+
+            .glance dt:first-child {
+                margin-top: 0;
+            }
+
+            .glance dd {
+                margin-top: var(--spacing-2xs);
+            }
+
+            .steps > li {
+                grid-template-columns: 32px 1fr;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 1.5cm;
+            }
+
+            :root {
+                --text-light: #000;
+                --text-muted: #444;
+                --white: #000;
+                --link: #1A4F8A;
+                --border: #999;
+                --surface: transparent;
+            }
+
+            body {
+                background: #fff;
+                color: #000;
+                font-size: 11pt;
+                overflow: visible;
+                orphans: 3;
+                widows: 3;
+            }
+
+            .bg-atmosphere,
+            .skip-link,
+            .page-nav,
+            .logo-icon {
+                display: none;
+            }
+
+            .print-only {
+                display: block;
+            }
+
+            .container {
+                max-width: none;
+                padding: 0;
+            }
+
+            .page-header {
+                padding: 12pt 0;
+                margin-bottom: 18pt;
+            }
+
+            h1 {
+                font-size: 24pt;
+            }
+
+            h2 {
+                font-size: 16pt;
+            }
+
+            h3 {
+                font-size: 13pt;
+            }
+
+            .steps > li::before {
+                font-size: 16pt;
+                color: #000;
+            }
+
+            h2,
+            h3 {
+                break-after: avoid;
+            }
+
+            .steps > li,
+            .glance {
+                break-inside: avoid;
+            }
+
+            a {
+                color: #1A4F8A;
+                text-decoration: underline;
+            }
+
+            a[href^="http"]::after {
+                content: " (" attr(href) ")";
+                font-size: 0.9em;
+                color: #444;
+                overflow-wrap: anywhere;
+            }
+
+            /* A source note's link text is its address already */
+            .source-note a::after {
+                content: none;
+            }
+
+            .source-note {
+                border-left-color: #999;
+            }
+
+            .highlight-box,
+            .contact-card {
+                background: none;
+                border: 1px solid #999;
+            }
+
+            .highlight-box {
+                border-left: 3px solid #000;
+            }
+
+            .contact-button {
+                display: inline;
+                min-height: 0;
+                padding: 0;
+                border-radius: 0;
+                background: none;
+                color: #1A4F8A;
+                font-weight: 600;
+                text-decoration: underline;
+            }
+
+            footer a {
+                color: #444;
+            }
+
+            h2 {
+                display: block;
+                width: fit-content;
+            }
+
+            .contact-card, footer {
+                break-inside: avoid;
+            }
+
+            a[href$=".html"]:not([href^="http"])::after {
+                content: " (ifthendev.com/quickscan/" attr(href) ")";
+                font-size: 0.9em;
+                color: #444;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <div class="bg-atmosphere" aria-hidden="true">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="site-bar">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon"><img src="images/app-icon.png" alt="" width="44" height="44"></span>
+                    <span class="logo-text">QuickScan for Schools</span>
+                </a>
+                <nav class="page-nav" aria-label="School pages">
+                    <ul role="list">
+                        <li><a href="schools.html" aria-current="page">How to Buy</a></li>
+                        <li><a href="schools-security.html">Privacy &amp; Security</a></li>
+                        <li><a href="schools-privacypolicy.html">Privacy Policy</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="page-header">
+                <h1>How to Buy QuickScan for Schools</h1>
+                <p class="print-only">ifthendev.com/quickscan/schools.html</p>
+                <p>Scan a book's barcode and see its reading levels. Schools buy it through Apple School Manager.</p>
+                <p class="page-meta">Last updated <time datetime="2026-12-10">December 10, 2026</time></p>
+            </div>
+        </header>
+
+        <main id="main" tabindex="-1">
+            <section>
+                <h2 id="glance-h">At a Glance</h2>
+                <div class="highlight-box">
+                    <dl class="glance">
+                        <dt>Edition to buy</dt>
+                        <dd>QuickScan for Schools</dd>
+                        <dt>Where</dt>
+                        <dd>Apple School Manager</dd>
+                        <dt>Who you pay</dt>
+                        <dd>Apple. Your school pays Apple in Apple School Manager.</dd>
+                        <dt>Inside the app</dt>
+                        <dd>Nothing to buy, and no ads, analytics or accounts.</dd>
+                        <dt>Price</dt>
+                        <dd>A one-time App Store price, with no subscription.</dd>
+                        <dt>Larger orders</dt>
+                        <dd>Can qualify for Apple's education discount.</dd>
+                        <dt>Privacy and security</dt>
+                        <dd>Answers for your questionnaire, on our <a href="schools-security.html">privacy and security page</a>.</dd>
+                    </dl>
+                </div>
+                <p class="glance-note">Each answer is explained below; the answers about buying carry the Apple page they rest on and the day we read it.</p>
+            </section>
+
+            <section aria-labelledby="buy-h">
+                <h2 id="buy-h">How a School Buys It</h2>
+                <p>QuickScan for Schools is the edition a school buys, through Apple School Manager. Apple makes every app on the App Store available for volume purchase in Apple School Manager at the same price as on the App Store.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Volume Purchase and Custom Apps</cite> (Apple Developer Support), <a href="https://developer.apple.com/support/volume-purchase-and-custom-apps/">developer.apple.com/support/volume-purchase-and-custom-apps/</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+
+                <ol class="steps" role="list">
+                    <li>
+                        <div>
+                            <h3>Sign in to Apple School Manager</h3>
+                            <p>Sign in as a user with privileges to get licenses for apps and books.</p>
+                            <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Get apps and books in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/get-apps-and-books-axmc21817890/web">support.apple.com/guide/apple-school-manager/get-apps-and-books-axmc21817890/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Find QuickScan for Schools in Apps and Books</h3>
+                            <p>Choose QuickScan for Schools, select Add, then choose the locations the licenses are first assigned to.</p>
+                            <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Get apps and books in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/get-apps-and-books-axmc21817890/web">support.apple.com/guide/apple-school-manager/get-apps-and-books-axmc21817890/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Choose how many licenses and pay Apple</h3>
+                            <p>Enter the number of licenses and pay Apple with the payment method your school set up in Apple School Manager. Apple asks for a payment method before any app licenses are obtained, even free ones.</p>
+                            <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Get apps and books in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/get-apps-and-books-axmc21817890/web">support.apple.com/guide/apple-school-manager/get-apps-and-books-axmc21817890/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div>
+                            <h3>Assign the licenses to devices or users</h3>
+                            <p>In your school's device management service, give each license to the device or the person who will use the app. The section on assigning licenses below says more.</p>
+                            <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Buy apps and books in Apple School Manager</cite> (Apple Platform Deployment for education), <a href="https://support.apple.com/guide/deployment-education/app-and-book-purchases-edub2bcccc1f/web">support.apple.com/guide/deployment-education/app-and-book-purchases-edub2bcccc1f/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section aria-labelledby="pay-h">
+                <h2 id="pay-h">Paying Apple</h2>
+                <p>Your school pays Apple, not If Then Dev, in Apple School Manager, with the payment method or store credit it sets up there. Store credit can come from a purchase order or a VPP credit code.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Review app and book payment and billing information in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/review-app-book-payment-billing-information-axm746a59fa2/web">support.apple.com/guide/apple-school-manager/review-app-book-payment-billing-information-axm746a59fa2/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                <p>The App Store country or region for the purchase is set by the address your organization gave when it signed up for Apple School Manager.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Intro to app and book licenses in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/intro-to-app-and-book-licenses-axme19b23f7f/web">support.apple.com/guide/apple-school-manager/intro-to-app-and-book-licenses-axme19b23f7f/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                <p>In Canada and the United States, an Apple School Manager administrator records whether your organization is taxable or tax-exempt.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Edit preferences in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/edit-preferences-axmb43b66449/web">support.apple.com/guide/apple-school-manager/edit-preferences-axmb43b66449/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+            </section>
+
+            <section aria-labelledby="discount-h">
+                <h2 id="discount-h">Apple's Education Discount</h2>
+                <p>Schools that buy larger orders of QuickScan for Schools through Apple School Manager can qualify for Apple's education discount.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Volume Purchase and Custom Apps</cite> (Apple Developer Support), section <cite>Offering a reduced price for educational institutions</cite>, <a href="https://developer.apple.com/support/volume-purchase-and-custom-apps/">developer.apple.com/support/volume-purchase-and-custom-apps/</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                <p>Apple decides who qualifies. Its education pricing is for eligible education organizations: schools for kindergarten through twelfth grade and their districts, and accredited higher-education institutions that grant degrees.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Intro to app and book licenses in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/intro-to-app-and-book-licenses-axme19b23f7f/web">support.apple.com/guide/apple-school-manager/intro-to-app-and-book-licenses-axme19b23f7f/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+            </section>
+
+            <section aria-labelledby="assign-h">
+                <h2 id="assign-h">Assigning and Moving Licenses</h2>
+                <p>With device-based assignment, a device needs no Managed Apple Account or Apple Account to receive the app, and there is no invitation to accept.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Buy apps and books in Apple School Manager</cite> (Apple Platform Deployment for education), <a href="https://support.apple.com/guide/deployment-education/app-and-book-purchases-edub2bcccc1f/web">support.apple.com/guide/deployment-education/app-and-book-purchases-edub2bcccc1f/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                <p>Licenses can be revoked and reassigned to other devices and users, for example when staff change.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Intro to app and book licenses in Apple School Manager</cite> (Apple School Manager User Guide), <a href="https://support.apple.com/guide/apple-school-manager/intro-to-app-and-book-licenses-axme19b23f7f/web">support.apple.com/guide/apple-school-manager/intro-to-app-and-book-licenses-axme19b23f7f/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+                <p>There is nothing to buy inside QuickScan for Schools: it has no in-app purchases. Apple notes that in-app purchases are not compatible with apps assigned to a device.</p>
+                <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>Buy apps and books in Apple School Manager</cite> (Apple Platform Deployment for education), <a href="https://support.apple.com/guide/deployment-education/app-and-book-purchases-edub2bcccc1f/web">support.apple.com/guide/deployment-education/app-and-book-purchases-edub2bcccc1f/web</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
+            </section>
+
+            <section aria-labelledby="teachers-h">
+                <h2 id="teachers-h">For Teachers</h2>
+                <p>If you are a teacher, forward this page to whoever approves apps at your school or district. QuickScan for Schools needs no account or sign-in, and it has no ads and no analytics. Our <a href="schools-security.html">privacy and security answers</a> and the <a href="schools-privacypolicy.html">Schools Privacy Policy</a> answer the questions approvers usually ask next.</p>
+            </section>
+
+            <section class="contact-card" aria-labelledby="contact-h">
+                <h2 id="contact-h">Questions or an agreement to review?</h2>
+                <p>Ask us anything about QuickScan for Schools. Send us your agreement and we will review it.</p>
+                <a class="contact-button" href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">Contact us about QuickScan for Schools</a>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; <span class="copyright-year">2026</span> If Then Dev, LLC. All rights reserved.</p>
+            <p><a href="schools.html">How to Buy</a> · <a href="schools-security.html">Privacy &amp; Security</a> · <a href="schools-privacypolicy.html">Schools Privacy Policy</a> · <a href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">Contact</a> · <a href="index.html">QuickScan Home</a></p>
+            <p>Lexile is a trademark of MetaMetrics, Inc. Accelerated Reader and ATOS are trademarks of Renaissance Learning, Inc. Scholastic and Book Wizard are trademarks of Scholastic Inc. If Then Dev is not affiliated with these companies.</p>
+        </footer>
+    </div>
+    <script>document.querySelectorAll('.copyright-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
+</body>
+</html>

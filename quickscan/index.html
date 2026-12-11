@@ -21,6 +21,7 @@
             --white: #ffffff;
             --text-light: rgba(255, 255, 255, 0.9);
             --text-muted: rgba(255, 255, 255, 0.65);
+            --link: #80BDF0;
         }
 
         * {
@@ -362,6 +363,17 @@
             margin-bottom: 10px;
         }
 
+        /* The For Schools spot's two text links (Phase 65, UI-SPEC W4) */
+        .section-links a {
+            color: var(--link);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* Every link's focus ring, as on the school pages (Phase 65, HOME-FOCUS-RULE) */
+        a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 4px; }
+
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -611,6 +623,8 @@
 
         .footer-links {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 24px;
         }
 
@@ -940,6 +954,21 @@
         </div>
     </section>
 
+    <!-- For Schools Section -->
+    <section class="features" id="schools">
+        <div class="container">
+            <span class="section-label">For Schools</span>
+            <h2 class="section-title">Buying for a school or district?</h2>
+            <p class="section-subtitle section-subtitle-tight">
+                QuickScan for Schools is the edition a school buys, through Apple School Manager: a one-time purchase with every feature and nothing to buy inside the app. Schools that buy larger orders of it through Apple School Manager can qualify for Apple's education discount.
+            </p>
+            <ul class="section-points section-links">
+                <li><a href="schools.html">How schools buy QuickScan for Schools <span aria-hidden="true">&rarr;</span></a></li>
+                <li><a href="schools-security.html">Privacy and security answers <span aria-hidden="true">&rarr;</span></a></li>
+            </ul>
+        </div>
+    </section>
+
     <!-- Reviews Section -->
     <section class="reviews">
         <div class="container">
@@ -1021,6 +1050,7 @@
                     <a href="https://ifthendev.com" class="footer-link">If Then Dev</a>
                     <a href="privacypolicy.html" class="footer-link">Privacy Policy</a>
                     <a href="schools-privacypolicy.html" class="footer-link">Schools Privacy Policy</a>
+                    <a href="schools.html" class="footer-link">For Schools</a>
                     <a href="help.html" class="footer-link">Help</a>
                     <a href="https://ifthendev.com/contact" class="footer-link">Contact</a>
                 </div>

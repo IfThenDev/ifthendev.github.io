@@ -8,12 +8,27 @@
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <meta name="theme-color" content="#090665">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Fonts: served from this site, see the @font-face rules below (FONTS-SCHOOLS-POLICY: self-host, Phase 65-13) -->
 
     <style>
+        /* Fonts served from this site (FONTS-SCHOOLS-POLICY: self-host, Phase 65-13): Outfit 1.1, weights 400 and 600,
+           the same files the schools pages use; the files and their SIL Open Font License are in fonts/ */
+        @font-face {
+            font-family: 'Outfit';
+            src: url('fonts/Outfit-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: 'Outfit';
+            src: url('fonts/Outfit-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
             --blue: #408FDB;
             --purple: #4A1CAF;
@@ -250,6 +265,7 @@
         <div class="edition-notice">
             You're reading the shared privacy policy for <strong>BookScanner Book Leveler App</strong> and <strong>QuickScan for Schools</strong> — the same paid, fully unlocked app under two names, each available to schools and districts through Apple School Manager and Volume Purchase, with no in-app purchases and no third-party analytics or advertising. Everything on this page applies equally to both, except where a sentence names one app.
             Looking for the free consumer app? Read the <a href="privacypolicy.html">QuickScan Book Leveler privacy policy&nbsp;→</a>
+            Buying for a school? Read <a href="schools.html">how schools buy QuickScan for Schools</a> and our <a href="schools-security.html">privacy and security answers</a>.
         </div>
 
         <main>
@@ -266,14 +282,15 @@
                 <ul>
                     <li>The apps do not ask for, collect, or store student names, photos, grades, contacts, accounts, or any other personally identifiable student information.</li>
                     <li>They do not create user accounts or require a login. There is no analytics, advertising, or behavioral-tracking service in either app, and no usage data is sent to If Then Dev or any third party.</li>
-                    <li>The only information sent off the device is a book's ISBN, title, and author, transmitted to book-information services solely to return reading levels and cover art. No student or staff information is attached to these lookups.</li>
-                    <li>Scan history stays on the device and, if iCloud is enabled, in the private CloudKit database of the account the device uses — including a Managed Apple ID administered by your district. If Then Dev cannot access it.</li>
+                    <li>A book lookup sends only a book's ISBN, or its title and author, to book-information services, to return reading levels and cover art; like any web request, it also reaches them with the device's IP address. No student or staff information is attached to these lookups.</li>
+                    <li>Scan history stays on the device and, if iCloud is enabled, in the private CloudKit database of the account the device uses — including a Managed Apple Account administered by your district. If Then Dev cannot access it.</li>
                 </ul>
-                <p>Because neither app collects student records, they do not create FERPA "education records" on If Then Dev's part, and they are not directed to children for the purposes of COPPA. Districts remain responsible for their own Apple School Manager configuration and Managed Apple ID data governance. If your district requires a signed data privacy agreement for either app, please <a href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">contact us</a>.</p>
+                <p>Because neither app collects student records, they do not create FERPA "education records" on If Then Dev's part, and they are not directed to children for the purposes of COPPA. Districts remain responsible for their own Apple School Manager configuration and Managed Apple Account data governance. If your district requires a signed data privacy agreement for either app, please <a href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">contact us</a>.</p>
 
                 <h3>Information We Don't Collect</h3>
                 <p>Neither app collects, stores, or transmits any personal information to If Then Dev servers. We don't track your usage, build profiles, or share data with advertisers.</p>
-                <p>To keep working, the app checks its own service-status file, which is hosted on GitHub, when a reading-level site fails during a book lookup or when you check source health in Settings, and it reads a configuration file on our website. These checks send no personal information, device identifiers, or usage data — they only read whether services are available and which book-data sources to use.</p>
+                <p>If you choose to send us a wrong-level report or a message, it arrives as an email from your own mail account, with your email address and what you wrote, and we use it to reply and to check the level.</p>
+                <p>To keep working, the app checks its own service-status file, which is hosted on GitHub, when a reading-level site fails during a book lookup or when you check source health in Settings. It also reads a settings file on our website, which GitHub hosts, when it starts and every few minutes while it is open; that file can change only how often it is read and a setting these apps do not use. These checks carry no name, account, usage data or identifier the app creates. Like any web request, they reach GitHub with your device's IP address, which GitHub says it logs for security purposes.</p>
 
                 <h3>Camera Access</h3>
                 <p>The app uses your device's camera to scan book barcodes and, where the app offers Scan Cover, to read the title and ISBN printed on a book. Camera access is requested only when you use a scanning feature. The camera image is read on your device: no images or video are stored, transmitted, or recorded, and the text read from a book is not kept or sent. Only an ISBN, or a title and author you confirm, is used to look the book up.</p>
@@ -284,7 +301,7 @@
                     <li>The book's ISBN number</li>
                     <li>The book's title and author (for reading level lookups)</li>
                 </ul>
-                <p>No personal information, device identifiers, or user data is sent with these requests. The third-party services receive only the book information necessary to return reading level data.</p>
+                <p>These requests carry no name, account, contact details or identifier the app creates. With the book information a service needs to return reading levels, it receives what every internet request carries: your device's IP address and a standard header that names the app or a generic web browser. A service can also receive back a cookie it stored in the app on an earlier request, and the app tells the Accelerated Reader site, in a cookie of its own that is the same for everyone, that the reader is a parent.</p>
 
                 <h3>Local Data Storage</h3>
                 <p>Your scan history is stored locally on your device. This includes:</p>
@@ -298,7 +315,7 @@
                 <p>If you have used BookScanner Book Leveler App for years, the scan history from earlier versions is carried forward on your device when you update. That migration happens entirely on the device; nothing is uploaded to If Then Dev.</p>
 
                 <h3>iCloud Sync</h3>
-                <p>If iCloud is enabled, your scan history may sync across your Apple devices using whichever iCloud account the device is signed into — a personal Apple Account or a Managed Apple ID issued through Apple School Manager. This sync uses Apple's CloudKit service and is governed by Apple's privacy policy. Your data is stored in that account's private CloudKit database — never in a shared or public database — and is administered by whoever controls that Apple Account or Managed Apple ID. It is not accessible to If Then Dev. Each app keeps its own private iCloud database, so scan history syncs between your devices running the same app, not between BookScanner Book Leveler App and QuickScan for Schools.</p>
+                <p>If iCloud is enabled, your scan history may sync across your Apple devices using whichever iCloud account the device is signed into — a personal Apple Account or a Managed Apple Account issued through Apple School Manager. This sync uses Apple's CloudKit service and is governed by Apple's privacy policy. Your data is stored in that account's private CloudKit database — never in a shared or public database — and is administered by whoever controls that Apple Account or Managed Apple Account. It is not accessible to If Then Dev. Each app keeps its own private iCloud database, so scan history syncs between your devices running the same app, not between BookScanner Book Leveler App and QuickScan for Schools.</p>
 
                 <h3>Home Screen Widgets</h3>
                 <p>Each app's Home Screen widgets display your recently scanned books. This data is shared between the main app and widget extension using a secure App Group container on your device. Widget data never leaves your device except through iCloud sync (if enabled).</p>
@@ -342,9 +359,9 @@
         </main>
 
         <footer>
-            <p>Last Updated: December 2, 2026</p>
+            <p>Last Updated: December 10, 2026</p>
             <p>&copy; <span class="copyright-year">2026</span> If Then Dev, LLC. All rights reserved.</p>
-            <p><a href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">Contact Support</a> · <a href="index.html">QuickScan Home</a></p>
+            <p><a href="schools.html">How to Buy</a> · <a href="schools-security.html">Privacy &amp; Security</a> · <a href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">Contact Support</a> · <a href="index.html">QuickScan Home</a></p>
         </footer>
     </div>
     <script>document.querySelectorAll('.copyright-year').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
