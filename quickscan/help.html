@@ -802,6 +802,7 @@
                 <h3 class="faq-question">How can I tell whether QuickScan looked a level up or estimated it?</h3>
                 <div class="faq-answer">
                     <p>Every level QuickScan estimates is marked with <strong>&#8776;</strong> &mdash; so <code>&#8776;R</code> is a Guided Reading Level QuickScan estimated, and a plain <code>R</code> is one it looked up. The mark appears on the book detail screen, in your scan history, on the home screen widgets and in the PDF export, and it is only ever applied to a value the app estimated. A level a publisher or Scholastic assigned is never marked, however high the letter is.</p>
+                    <p>When you look up a book, a line under the result's levels explains the mark: <strong>&#8776; estimated &middot; others looked up</strong>. The line is left out when the Guided Reading Level, DRA or grade shown came from a list you imported, is a previous level you kept, or was saved by an older version of the app.</p>
                     <p>The mark is text rather than decoration, so it scales with Dynamic Type along with the value beside it. VoiceOver does not depend on the glyph: it speaks the qualifier aloud, reading an estimated level as &ldquo;Guided Reading Level, estimated, R&rdquo;.</p>
                     <p>The <strong>CSV export</strong> does the same job differently. Instead of the &#8776; glyph, it carries a <strong>Source</strong> column beside each of DRA, GRL and Grade, naming in words where that value came from. See <a href="#export">What do the &ldquo;Source&rdquo; columns mean?</a> below.</p>
                     <p><strong>ATOS and Lexile are never marked</strong>, because QuickScan never estimates them &mdash; they are the values it reads <em>from</em>, not values it estimates.</p>
@@ -849,6 +850,20 @@
                         <li><strong>Self-published</strong> - Rarely have official reading levels</li>
                     </ul>
                     <p>When no source has a Guided Reading Level, DRA or grade for a book, QuickScan estimates one from the ATOS level or Lexile measure it does have, and marks it <strong>&#8776;</strong>. Above the ceiling described above, it estimates no Guided Reading Level at all and shows none.</p>
+                </div>
+            </div>
+
+            <div class="faq-card animate-on-scroll">
+                <h3 class="faq-question">How do I report a wrong level or the wrong book?</h3>
+                <div class="faq-answer">
+                    <p>Tap <strong>Wrong level or book?</strong> under the book's levels. It's on the result after a scan or a typed ISBN, and on the Book Details screen of a book that has a level.</p>
+                    <ol class="steps-list">
+                        <li>Choose <strong>A level is wrong</strong> or <strong>Wrong book or edition</strong></li>
+                        <li>If you know the right level or the right book, type it in. This step is optional</li>
+                        <li>Read the text under <strong>What we'll send</strong>. It's the text of the email</li>
+                        <li>Tap <strong>Continue in Email</strong>. An email opens in your own mail app with the book's details filled in, and nothing is sent until you send it</li>
+                    </ol>
+                    <p>If no email app is set up on the device, the report is copied to the clipboard instead, and the screen shows the address to send it to.</p>
                 </div>
             </div>
 
@@ -936,6 +951,7 @@
                 <h3 class="faq-question">Does my history sync across devices?</h3>
                 <div class="faq-answer">
                     <p><strong>Yes!</strong> Your scan history automatically syncs across all your devices (iPhone, iPad, and Mac) via iCloud. Make sure you're signed into the same iCloud account on all devices.</p>
+                    <p>Setting up a new iPhone, iPad or Mac? Your history can take a while to appear, longer for a big library. Your choices in QuickScan's Settings aren't synced through iCloud, so you may need to set them again. In QuickScan, tap <strong>Setting Up Another Device</strong> in Settings, under Subscription, for what comes with you. QuickScan Unlimited goes with your Apple Account, not with the device: sign in to the App Store with the same Apple Account, and if QuickScan Unlimited isn't on, tap <strong>Restore Purchases</strong>.</p>
                 </div>
             </div>
 
@@ -999,10 +1015,13 @@
                         <div class="tip-box-title">Good to Know</div>
                         <p>Upgrades are handled through your Apple Account. You can manage or cancel any time in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>.</p>
                     </div>
+                    <p>QuickScan's own Settings screen has a <strong>Subscription</strong> section. It shows when your subscription renews or ends, or that your plan is the lifetime plan or comes to you through Family Sharing. If you've already bought QuickScan Unlimited and it isn't on, tap <strong>Restore Purchases</strong> there. If you have the lifetime plan or a shared plan, and no subscription of your own, the <strong>Manage Subscription</strong> row reads <strong>Purchases and Support</strong>.</p>
+                    <p>QuickScan Unlimited works with Family Sharing: the monthly, annual and lifetime plans can be shared with your family group. If your school manages your Apple Account, your school decides what that account can buy and share. For school purchases, see QuickScan for Schools.</p>
                     <div class="tip-box">
                         <div class="tip-box-title">QuickScan for Schools</div>
                         <p>The Schools edition is fully unlocked &mdash; there's no scan limit, no in-app purchases and no subscription. This section applies to the standard QuickScan edition on the App Store.</p>
                     </div>
+                    <p>To see how a school buys QuickScan for Schools, open Settings in QuickScan and tap <strong>How Schools Buy It</strong>, under <strong>QuickScan for Schools</strong>. In QuickScan for Schools, Settings has a <strong>Pages for Your School</strong> section with two links, <strong>How Schools Buy It</strong> and <strong>Privacy and Security Answers</strong>. Share them with whoever approves apps at your school or district.</p>
                 </div>
             </div>
         </div>

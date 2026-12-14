@@ -747,7 +747,7 @@
                 <h1>Privacy and Security for Schools</h1>
                 <p class="print-only">ifthendev.com/quickscan/schools-security.html</p>
                 <p>Answers for district and school questionnaires</p>
-                <p class="page-meta">Last updated <time datetime="2026-12-11">December 11, 2026</time></p>
+                <p class="page-meta">Last updated <time datetime="2026-12-14">December 14, 2026</time></p>
             </div>
         </header>
 
@@ -774,7 +774,7 @@
                         <dt>Ads, analytics, tracking</dt>
                         <dd>None in QuickScan for Schools.</dd>
                         <dt>Connections</dt>
-                        <dd>HTTPS only, from version 6.9.</dd>
+                        <dd>Every connection the app itself makes uses HTTPS, from version 6.9.</dd>
                         <dt>Certifications</dt>
                         <dd>None held: no SOC 2, ISO 27001 or Cyber Essentials.</dd>
                     </dl>
@@ -842,7 +842,7 @@
                     <ul class="plain">
                         <li>the library, through iCloud sync, whenever the device is signed in to iCloud, to the private database of that iCloud account; the app has no switch of its own for this (see <a href="#storage">Where is the library stored?</a>);</li>
                         <li>a CSV or PDF export, which goes only where the teacher sends it;</li>
-                        <li>a wrong-level report, which the teacher sends as an email from their own mail account after seeing its whole text. It carries the book's details and levels, the app's name, version and build, and any note the teacher adds; it carries no device, account or advertising identifier. Because it is the teacher's own email, it reaches If Then Dev with the teacher's email address.</li>
+                        <li>a report about a wrong level or the wrong book, which the teacher sends as an email from their own mail account after seeing its whole text. It carries the book's details and levels, any barcode scanned from the book, the app's name, version and build, and any note the teacher adds; it carries no device, account or advertising identifier. Because it is the teacher's own email, it reaches If Then Dev with the teacher's email address.</li>
                     </ul>
                 </section>
 
@@ -937,7 +937,7 @@
                     <h3 id="our-access-h"><span class="qa-num">Q14</span> Can If Then Dev see our data?</h3>
                     <!-- CL-33 CL-22 -->
                     <p>If Then Dev cannot see your school's library. It sits in the private iCloud database of the account the device uses, which Apple does not show to developers, and If Then Dev runs no server that receives it. The one If Then Dev address the app contacts serves the settings file.</p>
-                    <p>A wrong-level report reaches us as the teacher's own email; see <a href="#sent-off-device">What does the app send off the device?</a></p>
+                    <p>A report about a book reaches us as the teacher's own email; see <a href="#sent-off-device">What does the app send off the device?</a></p>
                     <p class="source-note"><span class="source-label">Source:</span> Apple, <cite>privateCloudDatabase</cite> (CloudKit documentation), <a href="https://developer.apple.com/documentation/cloudkit/ckcontainer/privateclouddatabase">developer.apple.com/documentation/cloudkit/ckcontainer/privateclouddatabase</a>, read <time datetime="2026-12-10">December 10, 2026</time>.</p>
                 </section>
 
@@ -963,7 +963,7 @@
                 <section class="qa" id="domains">
                     <h3 id="domains-h"><span class="qa-num">Q17</span> Which domains does the app contact?</h3>
                     <!-- CL-01 CL-02 CL-03 CL-05 CL-07 CL-08 CL-09 CL-19 CL-21 CL-25 CL-75 -->
-                    <p>QuickScan for Schools contacts book services, which return a book's details, reading levels and cover; the servers that hold their cover images; a service-status feed for those services, hosted on GitHub; and our website, ifthendev.com, where the app's settings file is kept. BookScanner contacts the same. From version 6.9, every one of these connections uses HTTPS; see <a href="#connections">Are connections encrypted?</a></p>
+                    <p>QuickScan for Schools contacts book services, which return a book's details, reading levels and cover; the servers that hold their cover images; a service-status feed for those services, hosted on GitHub; and our website, ifthendev.com, where the app's settings file is kept. BookScanner contacts the same. Every one of these connections uses HTTPS, from version 6.9; see <a href="#connections">Are connections encrypted?</a></p>
                     <p>The settings file can change only how often it is read and a setting QuickScan for Schools does not use; it cannot add, remove or change a host the app contacts.</p>
                     <p>A lookup sends a book's ISBN, or its title and author, and nothing about the person using the app; the book service also receives the device's IP address. See <a href="#sent-off-device">What does the app send off the device?</a></p>
                     <p>For a firewall or a questionnaire, we send a school or district the list of hosts the app contacts, with the organization that runs each, on request. <a href="https://ifthendev.com/contact/index.html?app=QuickScan%20for%20Schools">Ask for the list through our contact form</a>, which opens with QuickScan for Schools selected.</p>
@@ -996,8 +996,7 @@
                 <section class="qa" id="connections">
                     <h3 id="connections-h"><span class="qa-num">Q18</span> Are connections encrypted?</h3>
                     <!-- CL-05 -->
-                    <p>From version 6.9, every connection the app itself makes uses HTTPS, and the network security settings built into the app do not allow unencrypted connections.</p>
-                    <p>Version 6.8.1, the version on the App Store when this page was written, makes every connection over HTTPS except one kind: it fetches some cover thumbnails at the <code>http://</code> addresses a book service's answers give, and a network security setting built into the app allows unencrypted connections. Version 6.9, the next version, fetches those thumbnails over HTTPS and removes that setting.</p>
+                    <p>Every connection the app itself makes uses HTTPS, from version 6.9, and the network security settings built into the app do not allow unencrypted connections.</p>
                 </section>
 
                 <section class="qa" id="keys">
@@ -1046,7 +1045,7 @@
                 <section class="qa" id="uk-role">
                     <h3 id="uk-role-h"><span class="qa-num">Q24</span> What is If Then Dev's role under UK GDPR?</h3>
                     <!-- CL-40 -->
-                    <p>If Then Dev is not a processor for your school. The app keeps the library on your school's devices and in the iCloud accounts those devices are signed in to, and book lookups go from the device straight to the book services, so If Then Dev receives no library or pupil data to process on your school's behalf. When a teacher chooses to email us a wrong-level report or a question, If Then Dev is the controller of that email, and uses it to reply and to check the level.</p>
+                    <p>If Then Dev is not a processor for your school. The app keeps the library on your school's devices and in the iCloud accounts those devices are signed in to, and book lookups go from the device straight to the book services, so If Then Dev receives no library or pupil data to process on your school's behalf. When a teacher chooses to email us a report about a book or a question, If Then Dev is the controller of that email, and uses it to reply and to check the book and its level.</p>
                 </section>
 
                 <section class="qa" id="dpia">
@@ -1056,7 +1055,7 @@
                     <ul class="plain">
                         <li><strong>What leaves the device:</strong> a book's ISBN, or a book's title and author, sent with the device's IP address and a User-Agent string to the book services.</li>
                         <li><strong>To whom:</strong> the organizations named or described under <a href="#ip-address">Who receives a device's IP address?</a></li>
-                        <li><strong>What reaches If Then Dev:</strong> none of the library. The app's settings-file read goes to ifthendev.com, which GitHub hosts. A wrong-level report, if a teacher sends one, arrives as the teacher's own email.</li>
+                        <li><strong>What reaches If Then Dev:</strong> none of the library. The app's settings-file read goes to ifthendev.com, which GitHub hosts. A report about a book, if a teacher sends one, arrives as the teacher's own email.</li>
                         <li><strong>Where the library is kept:</strong> on the device and, when the device is signed in to iCloud, in that account's private iCloud database.</li>
                         <li><strong>How long it is kept:</strong> until it is deleted in the app.</li>
                         <li><strong>Accounts:</strong> none, in any edition.</li>
